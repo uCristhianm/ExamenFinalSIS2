@@ -1,0 +1,147 @@
+:root {
+  --ink: #17202a;
+  --warm: #ff6f3c;
+  --warm-soft: #ffd8c8;
+  --sky: #f4f8fb;
+  --paper: #ffffff;
+  --line: #d6e2ea;
+}
+
+html {
+  font-size: 15px;
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 10% 0%, #ffe7dd 0%, #ffe7dd 18%, transparent 40%),
+    linear-gradient(180deg, #fffef8 0%, var(--sky) 100%);
+}
+
+.app-nav {
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  color: #1a2f45;
+}
+
+.nav-link {
+  color: #24384d;
+  font-weight: 600;
+}
+
+.hero {
+  background: linear-gradient(135deg, #ffffff 0%, #ffe8df 100%);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 12px 25px rgba(23, 32, 42, 0.08);
+  animation: rise 450ms ease-out;
+}
+
+.hero h1 {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  margin-top: 0.4rem;
+}
+
+.hero__badge {
+  display: inline-block;
+  background: var(--warm-soft);
+  color: #8f2a00;
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  font-weight: 700;
+}
+
+.hero__actions {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  margin-top: 1.2rem;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.card-form {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 12px 24px rgba(31, 58, 84, 0.06);
+}
+
+.stack-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.detail-row {
+  background: #f8fbfd;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.7rem;
+}
+
+.table-modern {
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.table-modern thead {
+  background: #1f3a54;
+  color: #f5fbff;
+}
+
+.empty-box {
+  text-align: center;
+  background: #ffffff;
+  border: 1px dashed #95abc0;
+  border-radius: 16px;
+  padding: 2rem;
+}
+
+.btn-primary {
+  background-color: var(--warm);
+  border-color: var(--warm);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: #f25720;
+  border-color: #f25720;
+}
+
+@media (max-width: 768px) {
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero {
+    padding: 1.4rem;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

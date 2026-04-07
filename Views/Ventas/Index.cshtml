@@ -1,0 +1,64 @@
+@model List<MicromercadoVentas.Models.ViewModels.VentaListadoItemViewModel>
+
+@{
+    ViewData["Title"] = "Ventas";
+}
+
+<section class="page-header">
+    <div>
+        <h2>Listado de ventas</h2>
+        <p class="text-muted mb-0">Consulta rapida de ventas registradas y sus detalles.</p>
+    </div>
+    <a class="btn btn-primary" asp-action="Crear">Nueva venta</a>
+</section>
+
+@if (TempData["Ok"] is string okMessage)
+{
+    <div class="alert alert-success" role="alert">
+        @okMessage
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="empty-box">
+        <h3>No hay ventas registradas</h3>
+        <p>Empieza creando tu primera venta.</p>
+        <a class="btn btn-primary" asp-action="Crear">Registrar venta</a>
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-modern align-middle">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Fecha</th>
+                    <th>Items</th>
+                    <th>Total</th>
+                    <th>Detalle</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var venta in Model)
+            {
+                <tr>
+                    <td>@venta.IdVenta</td>
+                    <td>@venta.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@venta.TotalItems</td>
+                    <td>S/ @venta.Total.ToString("N2")</td>
+                    <td>
+                        <ul class="list-unstyled mb-0">
+                            @foreach (var d in venta.Detalles)
+                            {
+                                <li>@d.Producto x @d.Cantidad - S/ @d.Subtotal.ToString("N2")</li>
+                            }
+                        </ul>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

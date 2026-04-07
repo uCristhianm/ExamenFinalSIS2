@@ -1,0 +1,139 @@
+@model MicromercadoVentas.Models.ViewModels.VentaCrearViewModel
+
+@{
+    ViewData["Title"] = "Registrar venta";
+}
+
+<section class="page-header">
+    <div>
+        <h2>Registrar venta</h2>
+        <p class="text-muted mb-0">Completa los campos y registra la venta con validacion de stock.</p>
+    </div>
+    <a class="btn btn-outline-secondary" asp-action="Index">Volver al listado</a>
+</section>
+
+<div class="card card-form">
+    <div class="card-body">
+        <form asp-action="Crear" method="post" id="form-venta">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <h5 class="mb-0">Detalle de venta</h5>
+                <button class="btn btn-sm btn-outline-primary" type="button" id="btn-add">Agregar producto</button>
+            </div>
+
+            <div id="detalle-container" class="stack-details">
+                @for (var i = 0; i < Model.Detalles.Count; i++)
+                {
+                    <div class="row g-2 detail-row" data-index="@i">
+                        <div class="col-md-7">
+                            <label class="form-label">Producto</label>
+                            <select class="form-select" name="Detalles[@i].IdProducto" required>
+                                <option value="">Selecciona...</option>
+                                @foreach (var p in Model.ProductosDisponibles)
+                                {
+                                    var selected = Model.Detalles[i].IdProducto == p.IdProducto;
+                                    <option value="@p.IdProducto" selected="@selected">
+                                        @p.Nombre (@p.Codigo) - S/ @p.Precio.ToString("N2") - Stock: @p.Stock
+                                    </option>
+                                }
+                            </select>
+                            <span class="text-danger field-validation-valid" data-valmsg-for="Detalles[@i].IdProducto" data-valmsg-replace="true"></span>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Cantidad</label>
+                            <input class="form-control" name="Detalles[@i].Cantidad" type="number" min="1" value="@Model.Detalles[i].Cantidad" required />
+                            <span class="text-danger field-validation-valid" data-valmsg-for="Detalles[@i].Cantidad" data-valmsg-replace="true"></span>
+                        </div>
+                        <div class="col-md-2 d-flex align-items-end">
+                            <button type="button" class="btn btn-outline-danger w-100 btn-remove">Quitar</button>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="d-flex justify-content-end mt-4">
+                <button type="submit" class="btn btn-primary">Guardar venta</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<template id="detalle-template">
+    <div class="row g-2 detail-row" data-index="__index__">
+        <div class="col-md-7">
+            <label class="form-label">Producto</label>
+            <select class="form-select" name="Detalles[__index__].IdProducto" required>
+                <option value="">Selecciona...</option>
+                @foreach (var p in Model.ProductosDisponibles)
+                {
+                    <option value="@p.IdProducto">@p.Nombre (@p.Codigo) - S/ @p.Precio.ToString("N2") - Stock: @p.Stock</option>
+                }
+            </select>
+            <span class="text-danger field-validation-valid" data-valmsg-for="Detalles[__index__].IdProducto" data-valmsg-replace="true"></span>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Cantidad</label>
+            <input class="form-control" name="Detalles[__index__].Cantidad" type="number" min="1" required />
+            <span class="text-danger field-validation-valid" data-valmsg-for="Detalles[__index__].Cantidad" data-valmsg-replace="true"></span>
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+            <button type="button" class="btn btn-outline-danger w-100 btn-remove">Quitar</button>
+        </div>
+    </div>
+</template>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (() => {
+            const container = document.getElementById("detalle-container");
+            const template = document.getElementById("detalle-template").innerHTML;
+            const addButton = document.getElementById("btn-add");
+
+            const refreshIndexes = () => {
+                const rows = container.querySelectorAll(".detail-row");
+                rows.forEach((row, i) => {
+                    row.dataset.index = i;
+                    row.querySelectorAll("[name]").forEach(input => {
+                        input.name = input.name.replace(/Detalles\[\d+\]/, `Detalles[${i}]`);
+                    });
+                    row.querySelectorAll("[data-valmsg-for]").forEach(span => {
+                        span.setAttribute("data-valmsg-for", span.getAttribute("data-valmsg-for").replace(/Detalles\[\d+\]/, `Detalles[${i}]`));
+                    });
+                });
+            };
+
+            addButton.addEventListener("click", () => {
+                const index = container.querySelectorAll(".detail-row").length;
+                container.insertAdjacentHTML("beforeend", template.replaceAll("__index__", index));
+            });
+
+            container.addEventListener("click", (event) => {
+                const target = event.target;
+                if (!(target instanceof HTMLElement)) {
+                    return;
+                }
+
+                if (!target.classList.contains("btn-remove")) {
+                    return;
+                }
+
+                const row = target.closest(".detail-row");
+                if (!row) {
+                    return;
+                }
+
+                if (container.querySelectorAll(".detail-row").length === 1) {
+                    row.querySelectorAll("input, select").forEach(input => {
+                        input.value = "";
+                    });
+                    return;
+                }
+
+                row.remove();
+                refreshIndexes();
+            });
+        })();
+    </script>
+}
